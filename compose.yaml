@@ -1,0 +1,45 @@
+name: go2rtc
+
+x-daemonless:
+  title: "go2rtc"
+  icon: ":material-video-wireless:"
+  category: "Media & Photos"
+  description: "Ultimate camera streaming application with support for RTSP, RTMP, HTTP-FLV, WebRTC, MSE, HLS, MP4, MJPEG, HomeKit, and FFmpeg."
+  upstream_url: "https://github.com/AlexxIT/go2rtc"
+  web_url: "https://go2rtc.org/"
+  freshports_url: "https://www.freshports.org/multimedia/go2rtc/"
+  user: "bsd"
+  mlock: false
+  appjail: true
+  community: "Discord:https://discord.gg/Kb9tkhecZT"
+
+  docs:
+    env:
+      PUID: "User ID for the application process"
+      PGID: "Group ID for the application process"
+      TZ: "Timezone for the container"
+    volumes:
+      /config: "Configuration directory (go2rtc.yaml)"
+    ports:
+      1984: "Web UI and HTTP API"
+      8554: "RTSP server"
+      8555: "WebRTC server (TCP/UDP)"
+
+services:
+  go2rtc:
+    image: ghcr.io/daemonless/go2rtc:latest
+    container_name: go2rtc
+    restart: always
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+
+    volumes:
+      - /path/to/containers/go2rtc:/config
+
+    ports:
+      - 1984:1984
+      - 8554:8554
+      - 8555:8555

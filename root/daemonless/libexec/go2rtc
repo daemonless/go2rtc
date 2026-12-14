@@ -1,0 +1,11 @@
+#!/bin/sh
+# Start go2rtc; /init has already dropped to the run user.
+
+export HOME=/config
+cd /config
+
+if [ ! -f /config/go2rtc.yaml ]; then
+    printf 'api:\n  listen: ":1984"\n' > /config/go2rtc.yaml
+fi
+
+exec /usr/local/bin/go2rtc -config /config/go2rtc.yaml

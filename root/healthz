@@ -1,0 +1,4 @@
+#!/bin/sh
+# Daemonless standard healthcheck for go2rtc
+
+fetch -qo /dev/null "http://127.0.0.1:1984/api" >/dev/null 2>&1
