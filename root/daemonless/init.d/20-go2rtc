@@ -1,0 +1,5 @@
+#!/bin/sh
+# Ensure /config exists and is owned by bsd.
+
+mkdir -p /config
+chown -R bsd:bsd /config

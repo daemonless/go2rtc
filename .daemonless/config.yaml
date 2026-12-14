@@ -1,0 +1,19 @@
+# dbuild configuration file
+# Full reference: https://github.com/daemonless/dbuild
+
+build:
+  architectures:
+    - amd64
+    - aarch64
+  variants:
+    - tag: latest
+      containerfile: Containerfile
+      default: true
+      # TODO: add dedicated pkg / pkg-latest variants (Containerfile.pkg) once
+      # multimedia/go2rtc is available in official FreeBSD pkg repositories.
+      aliases: ["pkg", "pkg-latest"]
+
+cit:
+  mode: screenshot
+  port: 1984
+  health: /api
