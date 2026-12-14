@@ -43,9 +43,10 @@ RUN case "${FREEBSD_ARCH}" in \
         aarch64|arm64) GO_ARCH="arm64" ;; \
         *) GO_ARCH="amd64" ;; \
     esac && \
-    GO2RTC_VERSION=$(fetch -qo - "${UPSTREAM_URL}" | jq -r "${UPSTREAM_JQ}") && \
+    GO2RTC_VERSION=$(fetch -4 -qo - "${UPSTREAM_URL}" | jq -r "${UPSTREAM_JQ}") && \
+    test -n "${GO2RTC_VERSION}" && [ "${GO2RTC_VERSION}" != "null" ] && \
     echo "Installing go2rtc ${GO2RTC_VERSION} (freebsd/${GO_ARCH})" && \
-    fetch -qo /tmp/go2rtc.tar.gz \
+    fetch -4 -qo /tmp/go2rtc.tar.gz \
         "https://github.com/AlexxIT/go2rtc/releases/download/${GO2RTC_VERSION}/go2rtc_freebsd_${GO_ARCH}.tar.gz" && \
     mkdir -p /usr/local/bin /app /config && \
     tar -xzf /tmp/go2rtc.tar.gz -C /tmp "go2rtc_freebsd_${GO_ARCH}" && \
