@@ -4,7 +4,7 @@
 # Source: Containerfile.j2
 # --------------------------------------------------------------------------
 
-ARG BASE_VERSION=15.1
+ARG BASE_VERSION=15
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
@@ -33,10 +33,11 @@ LABEL org.opencontainers.image.title="go2rtc" \
       io.daemonless.packages="${PACKAGES}"
 
 # Install runtime dependencies (ffmpeg for transcoding/exec sources, ca_root_nss for HTTPS)
-RUN pkg update && \
+RUN pkg-slim enable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite
 
 # Download and install go2rtc upstream FreeBSD binary
 RUN case "${FREEBSD_ARCH}" in \

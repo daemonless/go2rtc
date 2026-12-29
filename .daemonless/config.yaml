@@ -9,9 +9,14 @@ build:
     - tag: latest
       containerfile: Containerfile
       default: true
-      # TODO: add dedicated pkg / pkg-latest variants (Containerfile.pkg) once
-      # multimedia/go2rtc is available in official FreeBSD pkg repositories.
-      aliases: ["pkg", "pkg-latest"]
+      tag_desc: "Official upstream go2rtc FreeBSD binary (auto-tracks latest release)."
+    - tag: pkg-latest
+      containerfile: Containerfile.pkg
+      # multimedia/go2rtc is in FreeBSD latest; alias pkg until quarterly picks it up.
+      aliases: ["pkg"]
+      args:
+        BASE_VERSION: "15-latest"
+      tag_desc: "Installed from the FreeBSD latest package repository."
 
 cit:
   mode: screenshot
