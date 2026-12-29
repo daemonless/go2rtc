@@ -166,13 +166,12 @@ Open `http://<server>:1984` from another machine (the server's own browser can't
 ## Version Tags
 | Tag | Description | Best For |
 | :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+| `latest` | Official upstream go2rtc FreeBSD binary (auto-tracks latest release). | Most users — recommended. |
+| `pkg` / `pkg-latest` | Installed from the FreeBSD latest package repository. | Alternative build. |
 
 **Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
-**Base:** FreeBSD 15.1
+**Base:** FreeBSD 15
 
 ---
 
