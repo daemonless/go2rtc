@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-29T20:35:35Z",
+  "generated": "2026-12-31T08:54:48Z",
   "image": "go2rtc",
   "tags": {
     "latest-aarch64": {
       "app_version": "1.11.0",
       "arch": "aarch64",
-      "generated": "2026-12-29T20:33:36Z",
+      "generated": "2026-12-31T08:52:44Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -304,6 +304,13 @@
             ],
             "name": "cairo",
             "version": "1.18.2_1,3"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "daemonless-tools",
+            "version": "0.1.0"
           },
           {
             "licenses": [
@@ -1253,7 +1260,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 146,
+        "freebsd": 147,
         "go": 35,
         "java": 0,
         "node": 0,
@@ -1261,13 +1268,13 @@
         "python": 2,
         "ruby": 0,
         "rust": 0,
-        "total": 183
+        "total": 184
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "1.11.0",
+      "app_version": "1.11.0_1",
       "arch": "aarch64",
-      "generated": "2026-12-29T20:33:41Z",
+      "generated": "2026-12-31T08:52:50Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1569,6 +1576,20 @@
           },
           {
             "licenses": [
+              "MIT"
+            ],
+            "name": "curl",
+            "version": "8.24.0"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "daemonless-tools",
+            "version": "0.1.0"
+          },
+          {
+            "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "dav1d",
@@ -1594,7 +1615,7 @@
               "GPLv3+"
             ],
             "name": "ffmpeg",
-            "version": "9.0.2_5,1"
+            "version": "9.1,1"
           },
           {
             "licenses": [
@@ -1686,7 +1707,7 @@
               "MIT"
             ],
             "name": "go2rtc",
-            "version": "1.11.0"
+            "version": "1.11.0_1"
           },
           {
             "licenses": [
@@ -1747,7 +1768,7 @@
               "ZLIB"
             ],
             "name": "jpeg-turbo",
-            "version": "3.2.1_1"
+            "version": "3.2.2"
           },
           {
             "licenses": [
@@ -1942,6 +1963,13 @@
           },
           {
             "licenses": [
+              "MIT"
+            ],
+            "name": "libnghttp2",
+            "version": "1.72.0"
+          },
+          {
+            "licenses": [
               "BSD3CLAUSE"
             ],
             "name": "libogg",
@@ -1959,7 +1987,14 @@
               "LGPL21+"
             ],
             "name": "libplacebo",
-            "version": "7.387.0"
+            "version": "7.387.0_1"
+          },
+          {
+            "licenses": [
+              "MIT"
+            ],
+            "name": "libpsl",
+            "version": "0.23.3"
           },
           {
             "licenses": [
@@ -1967,6 +2002,13 @@
             ],
             "name": "librsvg2-rust",
             "version": "2.63.4_2"
+          },
+          {
+            "licenses": [
+              "BSD3CLAUSE"
+            ],
+            "name": "libssh2",
+            "version": "1.11.1_2,3"
           },
           {
             "licenses": [
@@ -2188,7 +2230,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.4"
+            "version": "2.10.0"
           },
           {
             "licenses": [
@@ -2540,7 +2582,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 149,
+        "freebsd": 154,
         "go": 35,
         "java": 0,
         "node": 0,
@@ -2548,7 +2590,7 @@
         "python": 2,
         "ruby": 0,
         "rust": 0,
-        "total": 186
+        "total": 191
       }
     }
   }
